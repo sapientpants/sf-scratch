@@ -60,9 +60,13 @@ pub fn capitalised_words(text: &str) -> String {
 /// ```
 #[must_use]
 pub fn words_longer_than(text: &str, length: usize) -> Vec<&str> {
-    text.split_whitespace()
-        .filter(|word| word.chars().count() > length)
-        .collect()
+    let mut words = Vec::new();
+    for word in text.split_whitespace() {
+        if word.chars().count() > length {
+            words.push(word);
+        }
+    }
+    words
 }
 
 #[cfg(test)]
