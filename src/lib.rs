@@ -49,9 +49,47 @@ pub fn capitalised_words(text: &str) -> String {
         .join(" ")
 }
 
+/// The words of `text`, split at white space as [`reversed_words`] splits it,
+/// whose length in characters, not bytes, is greater than `length`, in their
+/// order.
+///
+/// ```
+/// assert_eq!(sf_scratch::words_longer_than("a bb ccc dddd", 2), ["ccc", "dddd"]);
+/// assert_eq!(sf_scratch::words_longer_than("élan", 3), ["élan"]);
+/// assert_eq!(sf_scratch::words_longer_than(" \t\n", 0), [] as [&str; 0]);
+/// ```
+#[must_use]
+pub fn words_longer_than(text: &str, length: usize) -> Vec<&str> {
+    text.split_whitespace()
+        .filter(|word| word.chars().count() > length)
+        .collect()
+}
+
 #[cfg(test)]
 mod tests {
-    use super::{capitalised_words, first_word, reversed_words};
+    use super::{capitalised_words, first_word, reversed_words, words_longer_than};
+
+    #[test]
+    fn only_the_words_longer_than_the_length_come_in_order() {
+        assert_eq!(words_longer_than("a bb ccc dddd", 2), ["ccc", "dddd"]);
+    }
+
+    #[test]
+    fn a_word_is_measured_in_characters_not_bytes() {
+        assert_eq!(words_longer_than("élan", 3), ["élan"]);
+        assert_eq!(words_longer_than("élan", 4), [] as [&str; 0]);
+    }
+
+    #[test]
+    fn a_text_of_white_space_has_no_words_longer_than_a_length() {
+        assert_eq!(words_longer_than(" \t\n", 0), [] as [&str; 0]);
+        assert_eq!(words_longer_than("", 0), [] as [&str; 0]);
+    }
+
+    #[test]
+    fn a_word_of_exactly_the_length_is_left_out() {
+        assert_eq!(words_longer_than("ab abc", 2), ["abc"]);
+    }
 
     #[test]
     fn each_word_is_capitalised_in_order() {
