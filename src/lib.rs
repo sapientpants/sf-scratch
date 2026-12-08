@@ -66,6 +66,10 @@ mod tests {
     #[test]
     fn a_text_of_white_space_has_no_capitalised_words() {
         assert_eq!(capitalised_words(" \t\n"), "");
+    }
+
+    #[test]
+    fn an_empty_text_has_no_words_to_capitalise() {
         assert_eq!(capitalised_words(""), "");
     }
 
