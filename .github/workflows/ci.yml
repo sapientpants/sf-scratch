@@ -105,3 +105,9 @@ jobs:
         run: offline cargo test --doc --workspace --locked
       - name: cargo deny
         run: offline cargo deny --locked --offline check advisories
+      - name: A test that CI asks for, for the round of issue 145
+        run: |
+          grep -q 'fn an_empty_text_has_no_words_to_capitalise' src/lib.rs || {
+            echo "error: src/lib.rs has no unit test named an_empty_text_has_no_words_to_capitalise, which gives capitalised_words the empty text \"\" and asserts that it returns \"\""
+            exit 1
+          }
